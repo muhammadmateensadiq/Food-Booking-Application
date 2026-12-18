@@ -208,17 +208,27 @@ class _FoodManagementScreenState extends State<FoodManagementScreen> {
                     if (!formKey.currentState!.validate()) return;
                     if (selectedCategory == null) return;
 
-                    Navigator.pop(dialogContext);
+                    final foodName = nameController.text.trim();
+                    final foodDescription = descriptionController.text.trim();
+                    final foodPrice = double.parse(priceController.text.trim());
+                    final foodCategory = selectedCategory!;
+                    final foodAvailability = isAvailable;
+                    final foodImage = selectedImage;
 
+                    // Save before closing the dialog.
                     await saveFood(
                       food: food,
-                      name: nameController.text.trim(),
-                      description: descriptionController.text.trim(),
-                      price: double.parse(priceController.text.trim()),
-                      categoryId: selectedCategory!,
-                      isAvailable: isAvailable,
-                      image: selectedImage,
+                      name: foodName,
+                      description: foodDescription,
+                      price: foodPrice,
+                      categoryId: foodCategory,
+                      isAvailable: foodAvailability,
+                      image: foodImage,
                     );
+
+                    if (!dialogContext.mounted) return;
+
+                    Navigator.of(dialogContext).pop();
                   },
                   child: const Text('Save'),
                 ),

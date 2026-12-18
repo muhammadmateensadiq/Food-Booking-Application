@@ -70,16 +70,25 @@ class ApiService {
     return Map<String, dynamic>.from(response.data['user']);
   }
 
+  // GET ALL RESTAURANTS
   static Future<List<dynamic>> getRestaurants() async {
     final response = await dio.get('restaurants/');
-    return response.data;
+
+    if (response.data is List) {
+      return response.data;
+    }
+
+    if (response.data is Map && response.data['results'] is List) {
+      return response.data['results'];
+    }
+
+    return [];
   }
 
-  // GET ALL FOOD ITEMS
+  // GET ALL AVAILABLE FOOD ITEMS
   static Future<List<dynamic>> getFoods() async {
     final response = await dio.get('foods/');
 
-    // Handle normal and paginated API responses
     if (response.data is List) {
       return response.data;
     }

@@ -148,6 +148,7 @@ class RestaurantOrderView(generics.ListAPIView):
         ).prefetch_related('items').order_by('-created_at')
 
 
+
 class UpdateOrderStatusView(APIView):
 
     permission_classes = [
@@ -165,21 +166,20 @@ class UpdateOrderStatusView(APIView):
 
         new_status = request.data.get('status')
 
-        allowed_statuses = [
-            'accepted',
-            'rejected',
-            'completed'
-        ]
+        # Pending orders can be accepted or rejected.
+        if order.status == 'pending':
+            allowed_statuses = ['accepted', 'rejected']
+
+        # Accepted orders can be completed.
+        elif order.status == 'accepted':
+            allowed_statuses = ['completed']
+
+        else:
+            allowed_statuses = []
 
         if new_status not in allowed_statuses:
             return Response(
-                {'error': 'Invalid order status'},
-                status=status.HTTP_400_BAD_REQUEST
-            )
-
-        if order.status != 'pending':
-            return Response(
-                {'error': 'Only pending orders can be updated'},
+                {'error': 'Invalid order status transition'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -190,5 +190,4 @@ class UpdateOrderStatusView(APIView):
             'message': 'Order status updated successfully',
             'status': order.status
         })
-
 

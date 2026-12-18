@@ -1,5 +1,6 @@
+
 import 'package:flutter/material.dart';
-import 'screens/auth/login_screen.dart';
+import 'screens/splash_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -18,7 +19,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.deepOrange,
       ),
 
-      home: const LoginScreen(),
+      home: const SplashScreen(),
     );
   }
 }

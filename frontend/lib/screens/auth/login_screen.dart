@@ -128,11 +128,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: 8),
 
-                const Text(
-                  'Login to your food ordering account',
-                  textAlign: TextAlign.center,
-                ),
-
                 const SizedBox(height: 35),
 
                 TextField(
